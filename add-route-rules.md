@@ -24,3 +24,43 @@ Router.addRouteCreator(new RouteCreator {
    });
 ```
 
+以上为手动创建路由规则，下方示例通过注解配置规则。使更易维护。
+
+给应用的Application设置基本Schema以及生成类的包名(可不设置使用默认)。
+```
+@RouteConfig(schema = "haoge",pack = "com.haoge.studio")
+public class App extends Application {
+}
+```
+
+```
+// 配置此页面所使用的规则.
+@RouterRule("book.infos")
+public class BookInfosActivity extends BaseActivity {
+    @Arg
+    float price;
+    @Arg
+    String bookName;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        ButterKnife.bind(this);
+        // 使用Parceler将传递过来的数据注入到带@Arg注解的字段中去。
+        Parceler.injectToEntity(this,getIntent());
+    }
+}
+```
+
+通过上方配置。在编译时会生成com.haoge.studio.RouterRuleCreator类。直接使用上方的方法将此类配置进入即可：
+```
+Router.addRouteCreator(new RouterRuleCreator());
+```
+
+
+
+
+
+
+
