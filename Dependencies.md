@@ -9,6 +9,7 @@ allprojects {
 ```
 
 LatestVersion=[![](https://jitpack.io/v/yjfnypeu/Router.svg)](https://jitpack.io/#yjfnypeu/Router)
+
 2.在app的build.gradle中添加Router依赖：
 ```
 // add it to your build.gradle on app project
