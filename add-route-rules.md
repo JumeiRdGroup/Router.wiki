@@ -53,13 +53,24 @@ public class BookInfosActivity extends BaseActivity {
 }
 ```
 
-通过上方配置。在编译时会生成com.haoge.studio.RouterRuleCreator类。直接使用上方的方法将此类配置进入即可：
+通过上方配置。在编译时会生成com.haoge.studio.RouterRuleCreator类:
+```
+public class RouterRuleCreator implements RouteCreator {
+  @Override
+  public Map<String, RouteMap> createRouteRules() {
+    ...
+    routes.put("haoge://book.infos", new RouteMap(BookInfosActivity.class)
+                                        .addParam("price",RouteMap.FLOAT)
+                                        .addParam("bookName",RouteMap.STRING));
+    return routes;
+  }
+}
+```
+
+直接使用上方的方法将此类配置进入即可：
 ```
 Router.addRouteCreator(new RouterRuleCreator());
 ```
-
-
-
 
 
 
