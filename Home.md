@@ -21,8 +21,7 @@
 路由支持各种的配置操作。主要有以下一些配置：对于全局配置。均使用RouterConfiguration类做统一配置：
 1. [路由规则](https://github.com/JumeiRdGroup/Router/wiki/%E6%B7%BB%E5%8A%A0%E8%B7%AF%E7%94%B1%E8%A7%84%E5%88%99)
 
-2. 
-[路由回调](https://github.com/JumeiRdGroup/Router/wiki/%E6%B7%BB%E5%8A%A0%E5%9B%9E%E8%B0%83%E7%9B%91%E5%90%AC)
+2. [路由回调](https://github.com/JumeiRdGroup/Router/wiki/%E6%B7%BB%E5%8A%A0%E5%9B%9E%E8%B0%83%E7%9B%91%E5%90%AC)
 
 3. [路由拦截器](https://github.com/JumeiRdGroup/Router/wiki/%E6%B7%BB%E5%8A%A0%E8%B7%AF%E7%94%B1%E6%8B%A6%E6%88%AA%E5%99%A8)
 
