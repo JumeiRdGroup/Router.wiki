@@ -20,7 +20,7 @@
 
 目前针对一些常见的插件化版本。做了一些对应的demo。详细请参考[demos](https://github.com/JumeiRdGroup/Router/tree/master/demos)
 
-或者[点此查看插件化配置说明，了解更多原理]()
+或者[点此查看插件化配置说明，了解更多原理](https://github.com/JumeiRdGroup/Router/wiki/%E6%8F%92%E4%BB%B6%E5%8C%96%E9%85%8D%E7%BD%AE)
 
 
 
