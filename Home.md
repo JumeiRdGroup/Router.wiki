@@ -16,9 +16,57 @@
 - 启动动作路由时。支持切换运行线程。
 ```
 
+### 路由启动方式
+- 路由启动主要分为三种方式：
+
+1. 页面路由：通过url指定打开特定的页面。并传递数据
+2. 动作路由：通过url指定执行一些特定的动作。如加入购物车等。
+3. 网页路由：当url为普通的http/https链接时。且页面路由与动作路由没有与此url所匹配的路由规则时。将通过启动浏览器的方式打开链接
+
+路由根据使用场景不一样。可以使用不同的用法：
+
+1. 最简单启动方式。主要用于不关心启动路由类型。不添加额外数据的条件
+
+```java
+Router.create(url).open(context);
+```
+
+2. 指定以非网页路由的方式启动：即可能是页面路由或者是动作路由
+
+```java
+1. 使用页面路由并添加额外数据：
+Router.create(url).getBaseRoute()
+		.addExtras(bundle)// 传递额外数据
+		.addInterceptor(interceptor)// 添加路由拦截器
+		.open(context);
+```
+
+3. 指定以动作路由方式启动：
+```java
+Router.create(url).getActionRoute()
+		.addExtras(bundle)// 传递额外数据
+		.addInterceptor(interceptor)// 添加路由拦截器
+		.open(context);
+```
+
+4. 指定以页面路由启动：
+
+```java
+Router.create(url).getActivityRoute()
+		.addExtras(bundle)// 传递额外数据
+		.addInterceptor(interceptor)// 添加路由拦截器
+		.addFlags(flag)// 参考intent.addFlags(flag)
+		.setAnim(enter, exit)// 设置页面跳转转场动画
+		.requestCode(requestCode)// 设置请求码
+		// 页面路由启动Activity的open方法。可以支持使用fragment进行跳转。
+		.open(context);
+
+```
+
 ##### 基础配置
 
 路由支持各种的配置操作。主要有以下一些配置：对于全局配置。均使用RouterConfiguration类做统一配置：
+
 1. [路由规则](https://github.com/JumeiRdGroup/Router/wiki/%E6%B7%BB%E5%8A%A0%E8%B7%AF%E7%94%B1%E8%A7%84%E5%88%99)
 
 2. [路由回调](https://github.com/JumeiRdGroup/Router/wiki/%E6%B7%BB%E5%8A%A0%E5%9B%9E%E8%B0%83%E7%9B%91%E5%90%AC)
