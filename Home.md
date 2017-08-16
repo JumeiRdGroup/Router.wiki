@@ -63,21 +63,31 @@ Router.create(url).getActivityRoute()
 
 ```
 
-##### 基础配置
+### 基础配置及简要说明
 
 路由支持各种的配置操作。主要有以下一些配置：对于全局配置。均使用RouterConfiguration类做统一配置：
 
 1. [路由规则](https://github.com/JumeiRdGroup/Router/wiki/%E6%B7%BB%E5%8A%A0%E8%B7%AF%E7%94%B1%E8%A7%84%E5%88%99)
 
+	对路由启动提供可供匹配的路由规则。
+
 2. [路由回调](https://github.com/JumeiRdGroup/Router/wiki/%E6%B7%BB%E5%8A%A0%E5%9B%9E%E8%B0%83%E7%9B%91%E5%90%AC)
+
+	对路由事件进行状态监听。主要使用场景可用于埋点统计、日志追踪等。
 
 3. [路由拦截器](https://github.com/JumeiRdGroup/Router/wiki/%E6%B7%BB%E5%8A%A0%E8%B7%AF%E7%94%B1%E6%8B%A6%E6%88%AA%E5%99%A8)
 
-4. [远程数据提供者](https://github.com/JumeiRdGroup/Router/wiki/%E6%8F%92%E4%BB%B6%E5%8C%96%E9%85%8D%E7%BD%AE%EF%BC%9A%E8%BF%9C%E7%A8%8B%E6%95%B0%E6%8D%AE%E6%8F%90%E4%BE%9B%E8%80%85) (针对插件化环境)
+	对路由事件进行判断拦截。拦截后可保存路由url及设置的额外数据。并操作后手动恢复。满足复杂业务配置的需要。
+
+4. [远程数据提供者](https://github.com/JumeiRdGroup/Router/wiki/%E6%8F%92%E4%BB%B6%E5%8C%96%E9%85%8D%E7%BD%AE%EF%BC%9A%E8%BF%9C%E7%A8%8B%E6%95%B0%E6%8D%AE%E6%8F%90%E4%BE%9B%E8%80%85)
+
+	此方案主要针对**插件化环境**。由于插件化的启动方式千差万别，而且大多需要提供一些额外数据以供跳转使用。此接口便是针对此环境创建的。可提供每个插件所独有的额外数据供路由启动器使用。进行插件跳转适配。
 
 5. [路由启动器](https://github.com/JumeiRdGroup/Router/wiki/%E8%B7%AF%E7%94%B1%E5%90%AF%E5%8A%A8%E5%99%A8)
 
-##### 插件化兼容
+	此接口也主要是针对**插件化环境**而创建的，可在此针对当前的运行环境。使用路由传递的数据及匹配的路由规则。及由对应的远程数据提供者提供的额外数据。定制出自身的启动器。提供使用。
+
+### 插件化兼容
 
 自版本号 **2.4+** 起。Router新增了部分接口。用于针对各种不同的插件化框架方便的进行适配并兼容使用。
 
